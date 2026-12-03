@@ -1,0 +1,56 @@
+{
+  "model": "KNN",
+  "scenario": "rgb_hue",
+  "scenario_title": "RGB + Hue (Baseline Aplikasi)",
+  "category": "Warna (Baseline)",
+  "n_features": 64,
+  "hyperparameters": {
+    "kneighborsclassifier__weights": "distance",
+    "kneighborsclassifier__p": 1,
+    "kneighborsclassifier__n_neighbors": 9
+  },
+  "metrics": {
+    "cv_accuracy": 0.7470636889991729,
+    "val_accuracy": 0.7454545454545455,
+    "accuracy": 0.7715355805243446,
+    "precision_macro": 0.7560814185814185,
+    "recall_macro": 0.7498686927323036,
+    "f1_macro": 0.750860095976375
+  },
+  "group_permutation_importance_val": {
+    "Hue": 0.08484848484848491,
+    "RGB": 0.04121212121212199
+  },
+  "labels": [
+    "Cordana",
+    "Healthy",
+    "Pestalotiopsis",
+    "Sigatoka"
+  ],
+  "confusion_matrix": [
+    [
+      43,
+      1,
+      3,
+      6
+    ],
+    [
+      2,
+      25,
+      10,
+      3
+    ],
+    [
+      1,
+      7,
+      44,
+      7
+    ],
+    [
+      6,
+      2,
+      13,
+      94
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "KNN",
+  "scenario": "rgb",
+  "scenario_title": "RGB",
+  "category": "Warna",
+  "n_features": 48,
+  "hyperparameters": {
+    "kneighborsclassifier__weights": "distance",
+    "kneighborsclassifier__p": 1,
+    "kneighborsclassifier__n_neighbors": 9
+  },
+  "metrics": {
+    "cv_accuracy": 0.7265508684863524,
+    "val_accuracy": 0.6981818181818182,
+    "accuracy": 0.7715355805243446,
+    "precision_macro": 0.7582346078859614,
+    "recall_macro": 0.7534650866923431,
+    "f1_macro": 0.7538944575471699
+  },
+  "group_permutation_importance_val": {
+    "RGB": 0.38303030303030516
+  },
+  "labels": [
+    "Cordana",
+    "Healthy",
+    "Pestalotiopsis",
+    "Sigatoka"
+  ],
+  "confusion_matrix": [
+    [
+      42,
+      2,
+      3,
+      6
+    ],
+    [
+      3,
+      26,
+      9,
+      2
+    ],
+    [
+      1,
+      4,
+      45,
+      9
+    ],
+    [
+      7,
+      3,
+      12,
+      93
+    ]
+  ]
+}
