@@ -1,0 +1,58 @@
+{
+  "model": "KNN",
+  "scenario": "rgb_hue_glcm_avg_lbp",
+  "scenario_title": "RGB + Hue + GLCM(avg) + LBP",
+  "category": "Warna + Tekstur",
+  "n_features": 80,
+  "hyperparameters": {
+    "kneighborsclassifier__weights": "distance",
+    "kneighborsclassifier__p": 1,
+    "kneighborsclassifier__n_neighbors": 9
+  },
+  "metrics": {
+    "cv_accuracy": 0.8009594706368899,
+    "val_accuracy": 0.7563636363636363,
+    "accuracy": 0.8052434456928839,
+    "precision_macro": 0.7994190020505809,
+    "recall_macro": 0.7817634974485894,
+    "f1_macro": 0.7849931205745159
+  },
+  "group_permutation_importance_val": {
+    "Hue": 0.03030303030303013,
+    "GLCM": -0.013333333333333345,
+    "LBP": -0.07515151515151515,
+    "RGB": -0.12363636363636395
+  },
+  "labels": [
+    "Cordana",
+    "Healthy",
+    "Pestalotiopsis",
+    "Sigatoka"
+  ],
+  "confusion_matrix": [
+    [
+      43,
+      2,
+      3,
+      5
+    ],
+    [
+      3,
+      26,
+      8,
+      3
+    ],
+    [
+      5,
+      2,
+      48,
+      4
+    ],
+    [
+      6,
+      0,
+      11,
+      98
+    ]
+  ]
+}
