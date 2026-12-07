@@ -40,22 +40,25 @@ void main() {
     final forest =
         jsonDecode(File('assets/models/forest.json').readAsStringSync())
             as Map<String, dynamic>;
+    expect(forest['features'], featureSize);
     final scores = predictForest(forest, List<double>.filled(featureSize, 1.0));
     expect(scores.length, 4);
     expect(scores.every((v) => v >= 0 && v <= 1), isTrue);
     expect(scores.reduce((a, b) => a + b), closeTo(1, 1e-6));
   });
 
-  test('dart histogram and traversal match the python reference', () {
+  test('dart 80-feature extraction and traversal match python reference', () {
     final parity =
         jsonDecode(
               File('../training/artifacts_rf/parity.json').readAsStringSync(),
             )
             as Map<String, dynamic>;
     final expected = (parity['features'] as List).cast<num>();
+    expect(expected.length, featureSize);
     final features = extractHistogram(
       File('../${parity['image']}').readAsBytesSync(),
     );
+    expect(features.length, featureSize);
     for (var i = 0; i < featureSize; i++) {
       expect(features[i], closeTo(expected[i], 1e-6), reason: 'fitur $i');
     }
@@ -64,6 +67,16 @@ void main() {
             as Map<String, dynamic>;
     final labels = (forest['labels'] as List).cast<String>();
     final scores = predictForest(forest, features);
+    final expectedProbs = parity['probabilities'] as List?;
+    if (expectedProbs != null) {
+      for (var i = 0; i < scores.length; i++) {
+        expect(
+          scores[i],
+          closeTo((expectedProbs[i] as num).toDouble(), 1e-6),
+          reason: 'probabilitas kelas $i',
+        );
+      }
+    }
     var best = 0;
     for (var i = 1; i < scores.length; i++) {
       if (scores[i] > scores[best]) best = i;

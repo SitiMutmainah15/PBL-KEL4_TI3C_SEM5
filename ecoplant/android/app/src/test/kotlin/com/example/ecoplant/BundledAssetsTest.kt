@@ -27,7 +27,7 @@ class BundledAssetsTest {
     @Test
     fun TC017_modelAndLabelAssetsAgree() {
         assertEquals(labels, forest["labels"].asJsonArray.map { it.asString })
-        assertEquals(64, forest["features"].asInt)
+        assertEquals(80, forest["features"].asInt)
         assertTrue(forest["version"].asString.isNotBlank())
     }
 

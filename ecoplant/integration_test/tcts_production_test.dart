@@ -195,7 +195,7 @@ void main() {
       await analyze(tester);
       expect(find.text('Hasil Deteksi'), findsOneWidget);
       expect(find.text('Healthy'), findsOneWidget);
-      expect(find.text('68.3%'), findsOneWidget);
+      expect(find.text('63.0%'), findsOneWidget);
       expect(tester.widget<LeafPhoto>(find.byType(LeafPhoto)).path, photoA);
     },
     skip: !offlineDevice,
@@ -207,10 +207,10 @@ void main() {
     await openApp(tester, caption: GroqCaptionService(apiKey: ''));
     await selectPhoto(tester, photoA);
     await analyze(tester);
-    // RGB (80, 150, 40), model banana-rf-81c683ad22b4: Python reference
-    // yields Healthy with confidence 0.6828087167.
+    // RGB (80, 150, 40), model banana-rf-193ad47eab40 (80 fitur): Python reference
+    // yields Healthy with confidence 0.6295399516.
     expect(find.text('Healthy'), findsOneWidget);
-    expect(find.text('68.3%'), findsOneWidget);
+    expect(find.text('63.0%'), findsOneWidget);
   });
 
   testWidgets('TS-010 TC-022: simpan sekali ke SQLite dan tampil di Riwayat', (
