@@ -1,9 +1,9 @@
 {
-  "version": "banana-rf-81c683ad22b4",
-  "scenario": "rgb_hue",
-  "scenario_title": "RGB + Hue (Baseline Aplikasi)",
-  "category": "Warna (Baseline)",
-  "features": 64,
+  "version": "banana-rf-193ad47eab40",
+  "scenario": "rgb_hue_glcm_avg_lbp",
+  "scenario_title": "RGB + Hue + GLCM(avg) + LBP",
+  "category": "Warna + Tekstur",
+  "features": 80,
   "feature_names": [
     "R_0",
     "R_1",
@@ -68,7 +68,23 @@
     "H_12",
     "H_13",
     "H_14",
-    "H_15"
+    "H_15",
+    "GLCM_avg_contrast",
+    "GLCM_avg_dissimilarity",
+    "GLCM_avg_homogeneity",
+    "GLCM_avg_ASM",
+    "GLCM_avg_energy",
+    "GLCM_avg_correlation",
+    "LBP_u0",
+    "LBP_u1",
+    "LBP_u2",
+    "LBP_u3",
+    "LBP_u4",
+    "LBP_u5",
+    "LBP_u6",
+    "LBP_u7",
+    "LBP_u8",
+    "LBP_non_uniform"
   ],
   "resize": [
     64,
@@ -95,9 +111,10 @@
     "randomforestclassifier__n_estimators": 413
   },
   "test_metrics": {
-    "accuracy": 0.8426966292134831,
-    "precision_macro": 0.8288443878477969,
-    "recall_macro": 0.8370707095285105,
-    "f1_macro": 0.8314230084753229
-  }
+    "accuracy": 0.8576779026217228,
+    "precision_macro": 0.8480952693177719,
+    "recall_macro": 0.8463399945773835,
+    "f1_macro": 0.844851706742066
+  },
+  "sklearn_version": "1.9.1"
 }

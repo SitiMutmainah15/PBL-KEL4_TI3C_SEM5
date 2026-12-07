@@ -1,7 +1,15 @@
 {
   "model": "Random Forest",
+  "scenario": "rgb_hue_glcm_avg_lbp",
+  "scenario_title": "RGB + Hue + GLCM(avg) + LBP",
+  "category": "Warna + Tekstur",
+  "n_features": 80,
   "metrics": {
-    "accuracy": 0.846441947565543
+    "val_accuracy": 0.84,
+    "accuracy": 0.8576779026217228,
+    "precision_macro": 0.8480952693177719,
+    "recall_macro": 0.8463399945773835,
+    "f1_macro": 0.844851706742066
   },
   "labels": [
     "Cordana",
@@ -11,28 +19,28 @@
   ],
   "confusion_matrix": [
     [
-      43,
-      0,
+      42,
+      1,
       2,
       8
     ],
     [
-      2,
+      1,
       35,
       1,
-      2
+      3
     ],
     [
       0,
-      7,
-      47,
-      5
+      8,
+      48,
+      3
     ],
     [
-      2,
-      5,
-      7,
-      101
+      4,
+      3,
+      4,
+      104
     ]
   ]
 }

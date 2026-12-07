@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 /// Probabilitas per kelas dari forest.json hasil train_random_forest.py.
 List<double> predictForest(
   Map<String, dynamic> forest,
@@ -10,6 +12,8 @@ List<double> predictForest(
   if (features.any((value) => !value.isFinite)) {
     throw const FormatException('Fitur berisi nilai tidak valid');
   }
+  // scikit-learn membandingkan fitur float32 terhadap threshold float64.
+  final f32 = Float32List.fromList(features);
   final labelCount = (forest['labels'] as List).length;
   final totals = List<double>.filled(labelCount, 0);
   for (final raw in trees) {
@@ -20,7 +24,7 @@ List<double> predictForest(
     final r = (tree['r'] as List).cast<int>();
     var node = 0;
     while (l[node] != -1) {
-      node = features[f[node]] <= t[node] ? l[node] : r[node];
+      node = f32[f[node]] <= t[node] ? l[node] : r[node];
     }
     final probabilities = (tree['p'] as List)[node] as List;
     for (var i = 0; i < labelCount; i++) {
